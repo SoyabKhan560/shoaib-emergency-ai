@@ -156,6 +156,68 @@
             color: #c5d0da;
         }
 
+        /* SOS SECTION */
+        .sos-section {
+            padding: 75px 20px;
+            background: #07111f;
+            border-top: 1px solid #17344b;
+        }
+
+        .sos-section h2 {
+            font-size: 38px;
+            color: #ff5c6c;
+            margin-bottom: 15px;
+        }
+
+        .sos-description {
+            max-width: 750px;
+            margin: 0 auto;
+            color: #c5d0da;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .sos-button {
+            margin-top: 30px;
+            padding: 18px 38px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sos-button:hover {
+            background: #c92f3b;
+            transform: translateY(-3px);
+        }
+
+        #location-result {
+            max-width: 700px;
+            margin: 25px auto 0;
+            color: #c5d0da;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .location-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 22px;
+            background: #27d9d2;
+            color: #07111f;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .location-link:hover {
+            background: #4ce5df;
+        }
+
         /* ABOUT */
         .about {
             padding: 80px 20px;
@@ -211,8 +273,14 @@
             }
 
             .emergency-numbers h2,
-            .about h2 {
+            .about h2,
+            .sos-section h2 {
                 font-size: 30px;
+            }
+
+            .sos-button {
+                width: 90%;
+                max-width: 350px;
             }
         }
     </style>
@@ -224,6 +292,7 @@
     🚨 Shoaib Emergency Assistance AI
 </header>
 
+
 <!-- HERO SECTION -->
 <section class="hero">
 
@@ -234,10 +303,10 @@
         and reliable safety guidance.
     </p>
 
-    <!-- This button scrolls to the AI widget area -->
     <a href="#ai-assistant" class="talk-button">
         🎙️ Talk to Emergency AI
     </a>
+
 
     <!-- EMERGENCY TYPES -->
     <div class="cards">
@@ -308,6 +377,25 @@
 </section>
 
 
+<!-- SOS + LOCATION -->
+<section class="sos-section">
+
+    <h2>🆘 Emergency SOS</h2>
+
+    <p class="sos-description">
+        Quickly find your current location during an emergency
+        and open it in Google Maps to share your location.
+    </p>
+
+    <button class="sos-button" onclick="getLocation()">
+        📍 Get My Location
+    </button>
+
+    <div id="location-result"></div>
+
+</section>
+
+
 <!-- ABOUT PROJECT -->
 <section class="about">
 
@@ -335,9 +423,84 @@
 </section>
 
 
+<!-- FOOTER -->
 <footer>
     Developed by Shoaib Khan
 </footer>
+
+
+<!-- =====================================================
+     LOCATION JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+function getLocation() {
+
+    const result = document.getElementById("location-result");
+
+    result.innerHTML =
+        "📍 Getting your current location...";
+
+    if (!navigator.geolocation) {
+
+        result.innerHTML =
+            "❌ Location is not supported by this browser.";
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude =
+                position.coords.latitude;
+
+            const longitude =
+                position.coords.longitude;
+
+            const mapURL =
+                "https://www.google.com/maps?q="
+                + latitude
+                + ","
+                + longitude;
+
+            result.innerHTML =
+                "✅ Your location was detected.<br>" +
+                "Latitude: "
+                + latitude.toFixed(6)
+                + "<br>" +
+                "Longitude: "
+                + longitude.toFixed(6)
+                + "<br>" +
+
+                '<a class="location-link" ' +
+                'target="_blank" ' +
+                'rel="noopener noreferrer" ' +
+                'href="' + mapURL + '">' +
+                '🗺️ Open Location in Google Maps' +
+                '</a>';
+        },
+
+        function(error) {
+
+            result.innerHTML =
+                "❌ Unable to get your location.<br>" +
+                "Please allow location permission in your browser.";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+
+    );
+}
+
+</script>
 
 
 <!-- =====================================================
