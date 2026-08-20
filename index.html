@@ -218,6 +218,122 @@
             background: #4ce5df;
         }
 
+        /* FIRST-AID GUIDE */
+        .first-aid {
+            padding: 80px 20px;
+            background: #0d1b2a;
+            border-top: 1px solid #17344b;
+        }
+
+        .first-aid h2 {
+            font-size: 38px;
+            color: #27d9d2;
+            margin: 0 0 15px;
+        }
+
+        .first-aid-subtitle {
+            max-width: 800px;
+            margin: 0 auto 45px;
+            color: #c5d0da;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .first-aid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .aid-card {
+            padding: 25px 20px;
+            background: #07111f;
+            border: 1px solid #17344b;
+            border-radius: 16px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .aid-card:hover {
+            transform: translateY(-5px);
+            border-color: #27d9d2;
+            box-shadow: 0 10px 25px rgba(39, 217, 210, 0.12);
+        }
+
+        .aid-icon {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .aid-card h3 {
+            margin: 8px 0;
+            font-size: 21px;
+        }
+
+        .aid-card p {
+            margin: 0;
+            color: #9fb0bf;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .aid-result {
+            display: none;
+            max-width: 900px;
+            margin: 35px auto 0;
+            padding: 28px;
+            background: #07111f;
+            border: 1px solid #27d9d2;
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .aid-result.show {
+            display: block;
+        }
+
+        .aid-result h3 {
+            margin-top: 0;
+            color: #27d9d2;
+            font-size: 26px;
+        }
+
+        .aid-result ol {
+            margin: 15px 0 0;
+            padding-left: 25px;
+            color: #d9e1e8;
+            line-height: 1.8;
+        }
+
+        .aid-result li {
+            margin-bottom: 8px;
+        }
+
+        .aid-warning {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-left: 4px solid #ff5c6c;
+            background: #101c29;
+            color: #c5d0da;
+            line-height: 1.6;
+        }
+
+        .close-aid {
+            float: right;
+            border: none;
+            background: #27d9d2;
+            color: #07111f;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
         /* ABOUT */
         .about {
             padding: 80px 20px;
@@ -274,7 +390,8 @@
 
             .emergency-numbers h2,
             .about h2,
-            .sos-section h2 {
+            .sos-section h2,
+            .first-aid h2 {
                 font-size: 30px;
             }
 
@@ -377,6 +494,62 @@
 </section>
 
 
+<!-- FIRST-AID GUIDE -->
+<section class="first-aid" id="first-aid">
+
+    <h2>🩹 First-Aid Guide</h2>
+
+    <p class="first-aid-subtitle">
+        Select an emergency situation to see simple first-aid steps.
+        This guide provides general information while professional
+        help is contacted.
+    </p>
+
+    <div class="first-aid-grid">
+
+        <button class="aid-card" onclick="showFirstAid('burn')">
+            <span class="aid-icon">🔥</span>
+            <h3>Burns</h3>
+            <p>Basic steps for a minor burn.</p>
+        </button>
+
+        <button class="aid-card" onclick="showFirstAid('bleeding')">
+            <span class="aid-icon">🩸</span>
+            <h3>Severe Bleeding</h3>
+            <p>Basic steps to control bleeding.</p>
+        </button>
+
+        <button class="aid-card" onclick="showFirstAid('electric')">
+            <span class="aid-icon">⚡</span>
+            <h3>Electric Shock</h3>
+            <p>Immediate safety precautions.</p>
+        </button>
+
+        <button class="aid-card" onclick="showFirstAid('accident')">
+            <span class="aid-icon">🚗</span>
+            <h3>Road Accident</h3>
+            <p>Basic steps while waiting for help.</p>
+        </button>
+
+        <button class="aid-card" onclick="showFirstAid('snake')">
+            <span class="aid-icon">🐍</span>
+            <h3>Snake Bite</h3>
+            <p>What to do while seeking medical help.</p>
+        </button>
+
+        <button class="aid-card" onclick="showFirstAid('unconscious')">
+            <span class="aid-icon">😵</span>
+            <h3>Unconscious Person</h3>
+            <p>Basic response and safety steps.</p>
+        </button>
+
+    </div>
+
+    <div id="aid-result" class="aid-result"></div>
+
+</section>
+
+
 <!-- SOS + LOCATION -->
 <section class="sos-section">
 
@@ -429,10 +602,136 @@
 </footer>
 
 
-<!-- =====================================================
-     LOCATION JAVASCRIPT
-     ===================================================== -->
+<!-- FIRST-AID JAVASCRIPT -->
+<script>
 
+const firstAidData = {
+
+    burn: {
+        title: "🔥 Burns — Basic First Aid",
+        steps: [
+            "Move away from the heat or fire source and make sure the area is safe.",
+            "For a minor burn, cool the area under clean, cool running water for about 20 minutes.",
+            "Remove nearby jewellery or tight items if they are not stuck to the skin.",
+            "Cover the burn loosely with a clean, non-stick dressing or clean cloth.",
+            "Seek urgent medical help for large, deep, chemical, electrical, or serious burns."
+        ]
+    },
+
+    bleeding: {
+        title: "🩸 Severe Bleeding — Basic First Aid",
+        steps: [
+            "Call emergency services for severe or uncontrolled bleeding.",
+            "If safe, put on gloves or use a clean barrier.",
+            "Apply firm, continuous pressure to the wound with clean gauze or cloth.",
+            "Keep pressure on the wound and add more cloth or gauze if blood soaks through.",
+            "Keep the person warm and monitor them until professional help arrives."
+        ]
+    },
+
+    electric: {
+        title: "⚡ Electric Shock — Basic First Aid",
+        steps: [
+            "Do not touch the person while they may still be in contact with the electrical source.",
+            "Switch off the power at the source if it can be done safely.",
+            "Call emergency services, especially if the person is unconscious, has breathing problems, or has burns.",
+            "Once the electrical danger is removed, check responsiveness and breathing.",
+            "If the person is not breathing normally, begin CPR if you are trained and follow emergency-dispatch instructions."
+        ]
+    },
+
+    accident: {
+        title: "🚗 Road Accident — Basic First Aid",
+        steps: [
+            "Move yourself to a safe place and watch for traffic, fire, fuel, or other hazards.",
+            "Call emergency services and give the exact location and number of injured people.",
+            "Do not move an injured person unless there is immediate danger.",
+            "If there is serious bleeding, apply firm pressure with clean cloth or gauze.",
+            "Stay with the injured person and follow the emergency operator's instructions."
+        ]
+    },
+
+    snake: {
+        title: "🐍 Snake Bite — Basic First Aid",
+        steps: [
+            "Move away from the snake and keep the person as calm and still as possible.",
+            "Call emergency medical services or get urgent medical help immediately.",
+            "Keep the bitten limb still and avoid unnecessary movement.",
+            "Remove rings, watches, or tight items near the bite before swelling increases.",
+            "Do not cut or suck the wound, apply ice, or use a tourniquet unless specifically instructed by a qualified medical professional."
+        ]
+    },
+
+    unconscious: {
+        title: "😵 Unconscious Person — Basic First Aid",
+        steps: [
+            "Check that the area is safe before approaching.",
+            "Check responsiveness and normal breathing.",
+            "Call emergency services immediately if the person is unresponsive or not breathing normally.",
+            "If they are not breathing normally, start CPR if you are trained and follow emergency-dispatch instructions.",
+            "If they are breathing normally, place them in the recovery position unless a spinal injury is suspected, and continue monitoring them."
+        ]
+    }
+
+};
+
+
+function showFirstAid(type) {
+
+    const result = document.getElementById("aid-result");
+    const data = firstAidData[type];
+
+    if (!result || !data) {
+        return;
+    }
+
+    const steps = data.steps
+        .map(step => `<li>${step}</li>`)
+        .join("");
+
+    result.innerHTML = `
+        <button class="close-aid" onclick="closeFirstAid()">
+            Close
+        </button>
+
+        <h3>${data.title}</h3>
+
+        <ol>
+            ${steps}
+        </ol>
+
+        <div class="aid-warning">
+            ⚠️ This is general first-aid information, not a diagnosis
+            or a replacement for professional medical care.
+            In a serious or life-threatening emergency, contact the
+            appropriate emergency service immediately.
+        </div>
+    `;
+
+    result.classList.add("show");
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+function closeFirstAid() {
+
+    const result = document.getElementById("aid-result");
+
+    if (result) {
+        result.classList.remove("show");
+        result.innerHTML = "";
+    }
+
+}
+
+</script>
+
+
+<!-- LOCATION JAVASCRIPT -->
 <script>
 
 function getLocation() {
