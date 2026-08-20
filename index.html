@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Shoaib Emergency Assistance AI</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
@@ -12,58 +23,197 @@
             text-align: center;
         }
 
+        /* HEADER */
         header {
-            padding: 20px;
+            padding: 22px;
             background: #0d1b2a;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
+            border-bottom: 1px solid #1d344b;
         }
 
+        /* HERO */
         .hero {
-            padding: 80px 20px;
+            padding: 90px 20px 70px;
         }
 
         h1 {
-            font-size: 45px;
+            font-size: clamp(38px, 6vw, 64px);
+            margin: 0 0 25px;
             color: #27d9d2;
         }
 
-        p {
-            font-size: 20px;
+        .subtitle {
+            max-width: 900px;
+            margin: auto;
+            font-size: 21px;
+            color: #c5d0da;
+            line-height: 1.7;
+        }
+
+        /* TALK BUTTON */
+        .talk-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 18px 38px;
+            background: #27d9d2;
+            color: #07111f;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 19px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(39, 217, 210, 0.20);
+            transition: 0.3s;
+        }
+
+        .talk-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(39, 217, 210, 0.35);
+        }
+
+        /* EMERGENCY CARDS */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 65px auto 0;
+        }
+
+        .card {
+            width: 300px;
+            min-height: 220px;
+            padding: 30px 25px;
+            background: #0d1b2a;
+            border: 1px solid #17344b;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #27d9d2;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 18px;
             color: #c5d0da;
             line-height: 1.6;
         }
 
-        .button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 15px 30px;
-            background: #27d9d2;
-            color: #07111f;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 18px;
+        /* EMERGENCY NUMBERS */
+        .emergency-numbers {
+            margin-top: 40px;
+            padding: 70px 20px;
+            background: #0d1b2a;
         }
 
-        .cards {
+        .emergency-numbers h2 {
+            font-size: 38px;
+            color: #27d9d2;
+            margin-bottom: 45px;
+        }
+
+        .number-cards {
             display: flex;
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
-            margin-top: 50px;
+            max-width: 1200px;
+            margin: auto;
         }
 
-        .card {
-            width: 220px;
-            padding: 25px;
-            background: #0d1b2a;
-            border-radius: 12px;
+        .number-card {
+            width: 200px;
+            padding: 25px 15px;
+            background: #07111f;
+            border: 1px solid #27d9d2;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
         }
 
-        footer {
-            margin-top: 80px;
+        .number-card:hover {
+            transform: translateY(-5px);
+            background: #10263a;
+        }
+
+        .number-card h3 {
+            font-size: 28px;
+            margin: 5px;
+        }
+
+        .number-card p {
+            font-size: 16px;
+            color: #c5d0da;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 38px;
+            color: #27d9d2;
+        }
+
+        .about p {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #c5d0da;
+        }
+
+        .warning {
+            margin-top: 35px;
             padding: 20px;
+            border: 1px solid #28445c;
+            border-radius: 12px;
+            background: #0d1b2a;
+            color: #c5d0da;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px;
+            background: #0d1b2a;
             color: #8fa1b2;
+            border-top: 1px solid #1d344b;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            header {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .card {
+                width: 90%;
+            }
+
+            .number-card {
+                width: 42%;
+            }
+
+            .emergency-numbers h2,
+            .about h2 {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
@@ -74,43 +224,135 @@
     🚨 Shoaib Emergency Assistance AI
 </header>
 
-<div class="hero">
+<!-- HERO SECTION -->
+<section class="hero">
 
     <h1>Shoaib Emergency Assistance AI</h1>
 
-    <p>
-        AI-powered emergency assistance for quick, simple, and reliable safety guidance.
+    <p class="subtitle">
+        AI-powered emergency assistance for quick, simple,
+        and reliable safety guidance.
     </p>
 
-    <div class="button">
+    <!-- This button scrolls to the AI widget area -->
+    <a href="#ai-assistant" class="talk-button">
         🎙️ Talk to Emergency AI
-    </div>
+    </a>
 
+    <!-- EMERGENCY TYPES -->
     <div class="cards">
 
         <div class="card">
             <h2>🔥 Fire</h2>
-            <p>Get basic safety guidance during fire emergencies.</p>
+            <p>
+                Get basic safety guidance during
+                fire emergencies.
+            </p>
         </div>
 
         <div class="card">
             <h2>🚑 Medical</h2>
-            <p>Get basic emergency safety information.</p>
+            <p>
+                Get basic emergency safety
+                information.
+            </p>
         </div>
 
         <div class="card">
             <h2>🚗 Accident</h2>
-            <p>Get quick guidance during road accidents.</p>
+            <p>
+                Get quick guidance during
+                road accidents.
+            </p>
         </div>
 
     </div>
 
-</div>
+</section>
+
+
+<!-- EMERGENCY NUMBERS -->
+<section class="emergency-numbers">
+
+    <h2>🚨 Emergency Numbers - India</h2>
+
+    <div class="number-cards">
+
+        <a href="tel:112" class="number-card">
+            <h3>🚨 112</h3>
+            <p>National Emergency</p>
+        </a>
+
+        <a href="tel:108" class="number-card">
+            <h3>🚑 108</h3>
+            <p>Ambulance</p>
+        </a>
+
+        <a href="tel:101" class="number-card">
+            <h3>🚒 101</h3>
+            <p>Fire Emergency</p>
+        </a>
+
+        <a href="tel:100" class="number-card">
+            <h3>👮 100</h3>
+            <p>Police</p>
+        </a>
+
+        <a href="tel:181" class="number-card">
+            <h3>181</h3>
+            <p>Women Helpline</p>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT PROJECT -->
+<section class="about">
+
+    <h2>About This Project</h2>
+
+    <p>
+        Shoaib Emergency Assistance AI is designed to provide
+        quick and simple emergency safety information through
+        an AI-powered assistant.
+    </p>
+
+    <p>
+        It can help users understand basic safety steps during
+        situations such as fire emergencies, medical emergencies,
+        and road accidents.
+    </p>
+
+    <div class="warning">
+        ⚠️ This AI provides general safety information and does
+        not replace professional emergency services.
+        In a life-threatening situation, contact the appropriate
+        emergency service immediately.
+    </div>
+
+</section>
+
 
 <footer>
     Developed by Shoaib Khan
 </footer>
 
-<script id="omnidimension-web-widget" async src="https://omnidim.io/web_widget.js?secret_key=27d5bb9e411ee7fd8eef3f65c69cac00" ></script>
+
+<!-- =====================================================
+     OMNIDIMENSION AI WIDGET
+     DO NOT DELETE THIS SCRIPT
+     ===================================================== -->
+
+<div id="ai-assistant"></div>
+
+<script
+    id="omnidimension-web-widget"
+    async
+    src="https://omnidim.io/web_widget.js?secret_key=27d5bb9e411ee7fd8eef3f65c69cac00">
+</script>
+
+
 </body>
 </html>
