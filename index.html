@@ -400,6 +400,142 @@
                 max-width: 350px;
             }
         }
+
+        /* EXTRA EMERGENCY FEATURES */
+        .feature-section {
+            padding: 75px 20px;
+            background: #07111f;
+            border-top: 1px solid #17344b;
+        }
+
+        .feature-section h2 {
+            color: #27d9d2;
+            font-size: 38px;
+            margin: 0 0 15px;
+        }
+
+        .feature-subtitle {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            color: #c5d0da;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .feature-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .feature-btn {
+            padding: 15px 22px;
+            border: 1px solid #27d9d2;
+            border-radius: 11px;
+            background: #0d1b2a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .feature-btn:hover {
+            background: #27d9d2;
+            color: #07111f;
+            transform: translateY(-3px);
+        }
+
+        .share-result,
+        .language-result {
+            max-width: 750px;
+            margin: 25px auto 0;
+            color: #c5d0da;
+            line-height: 1.7;
+        }
+
+        .emergency-mode {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #07111f;
+            overflow-y: auto;
+            padding: 35px 20px;
+        }
+
+        .emergency-mode.active {
+            display: block;
+        }
+
+        .emergency-mode h2 {
+            color: #ff5c6c;
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .mode-btn {
+            display: block;
+            padding: 20px;
+            background: #0d1b2a;
+            border: 1px solid #ff5c6c;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-mode {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 9px;
+            background: #27d9d2;
+            color: #07111f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .language-box {
+            margin-top: 20px;
+        }
+
+        .language-box button {
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #27d9d2;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .feature-section h2 {
+                font-size: 30px;
+            }
+
+            .feature-btn {
+                width: 90%;
+                max-width: 350px;
+            }
+
+            .emergency-mode h2 {
+                font-size: 30px;
+            }
+        }
+
     </style>
 </head>
 
@@ -569,6 +705,106 @@
 </section>
 
 
+
+<!-- EXTRA EMERGENCY FEATURES -->
+<section class="feature-section">
+
+    <h2>🚨 Smart Emergency Tools</h2>
+
+    <p class="feature-subtitle">
+        Additional tools to make emergency assistance faster and easier.
+    </p>
+
+    <div class="feature-buttons">
+
+        <button class="feature-btn" onclick="shareLocation()">
+            📤 Share My Location
+        </button>
+
+        <button class="feature-btn" onclick="findNearby('hospital')">
+            🏥 Nearby Hospital
+        </button>
+
+        <button class="feature-btn" onclick="findNearby('police')">
+            👮 Nearby Police
+        </button>
+
+        <button class="feature-btn" onclick="findNearby('fire')">
+            🚒 Nearby Fire Station
+        </button>
+
+        <button class="feature-btn" onclick="activateEmergencyMode()">
+            🚨 Emergency Mode
+        </button>
+
+    </div>
+
+    <div class="language-box">
+        <button onclick="setLanguage('en')">English</button>
+        <button onclick="setLanguage('hi')">हिंदी</button>
+    </div>
+
+    <div id="language-result" class="language-result">
+        🌐 Choose your preferred language.
+    </div>
+
+    <div id="share-result" class="share-result"></div>
+
+</section>
+
+
+<!-- EMERGENCY MODE -->
+<div id="emergency-mode" class="emergency-mode">
+
+    <h2>🚨 EMERGENCY MODE</h2>
+
+    <p class="feature-subtitle">
+        Use the options below for immediate assistance.
+    </p>
+
+    <div class="mode-grid">
+
+        <a href="tel:112" class="mode-btn">
+            📞 Call 112
+        </a>
+
+        <a href="tel:108" class="mode-btn">
+            🚑 Call Ambulance
+        </a>
+
+        <button class="mode-btn" onclick="getLocation()">
+            📍 Get Location
+        </button>
+
+        <button class="mode-btn" onclick="shareLocation()">
+            📤 Share Location
+        </button>
+
+        <button class="mode-btn" onclick="findNearby('hospital')">
+            🏥 Find Hospital
+        </button>
+
+        <button class="mode-btn" onclick="findNearby('police')">
+            👮 Find Police
+        </button>
+
+        <button class="mode-btn" onclick="findNearby('fire')">
+            🚒 Find Fire Station
+        </button>
+
+        <button class="mode-btn" onclick="document.getElementById('first-aid').scrollIntoView({behavior:'smooth'}); closeEmergencyMode();">
+            🩹 First Aid
+        </button>
+
+    </div>
+
+    <button class="close-mode" onclick="closeEmergencyMode()">
+        ✕ Close Emergency Mode
+    </button>
+
+</div>
+
+
 <!-- ABOUT PROJECT -->
 <section class="about">
 
@@ -600,6 +836,153 @@
 <footer>
     Developed by Shoaib Khan
 </footer>
+
+
+
+<script>
+/* EXTRA EMERGENCY FEATURES */
+
+function findNearby(type) {
+
+    let query = "";
+
+    if (type === "hospital") {
+        query = "hospital near me";
+    } else if (type === "police") {
+        query = "police station near me";
+    } else if (type === "fire") {
+        query = "fire station near me";
+    }
+
+    if (query) {
+        window.open(
+            "https://www.google.com/maps/search/" +
+            encodeURIComponent(query),
+            "_blank"
+        );
+    }
+}
+
+
+function shareLocation() {
+
+    const result = document.getElementById("share-result");
+
+    if (!navigator.geolocation) {
+        result.innerHTML =
+            "❌ Location is not supported by this browser.";
+        return;
+    }
+
+    result.innerHTML = "📍 Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            const locationURL =
+                "https://www.google.com/maps?q=" +
+                latitude + "," + longitude;
+
+            if (navigator.share) {
+
+                navigator.share({
+                    title: "Emergency Location",
+                    text: "My current emergency location:",
+                    url: locationURL
+                }).then(function() {
+
+                    result.innerHTML =
+                        "✅ Location sharing opened.";
+
+                }).catch(function() {
+
+                    result.innerHTML =
+                        "ℹ️ Location sharing was cancelled.";
+
+                });
+
+            } else {
+
+                navigator.clipboard.writeText(locationURL)
+                    .then(function() {
+
+                        result.innerHTML =
+                            "✅ Location link copied.<br>" +
+                            "You can paste it into WhatsApp, SMS, or another app.";
+
+                    })
+                    .catch(function() {
+
+                        result.innerHTML =
+                            "📍 Location: " + locationURL;
+
+                    });
+            }
+        },
+
+        function() {
+
+            result.innerHTML =
+                "❌ Unable to get your location. " +
+                "Please allow location permission.";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+    );
+}
+
+
+function activateEmergencyMode() {
+
+    document
+        .getElementById("emergency-mode")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeEmergencyMode() {
+
+    document
+        .getElementById("emergency-mode")
+        .classList.remove("active");
+
+    document.body.style.overflow = "";
+}
+
+
+function setLanguage(language) {
+
+    const result =
+        document.getElementById("language-result");
+
+    if (language === "hi") {
+
+        result.innerHTML =
+            "🇮🇳 हिंदी मोड चुना गया है। " +
+            "AI Assistant से हिंदी में बात करें और " +
+            "First-Aid Guide का उपयोग करें।";
+
+    } else {
+
+        result.innerHTML =
+            "🇬🇧 English mode selected. " +
+            "Talk to the AI Assistant and use the First-Aid Guide.";
+
+    }
+}
+
+</script>
 
 
 <!-- FIRST-AID JAVASCRIPT -->
